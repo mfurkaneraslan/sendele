@@ -1,0 +1,9 @@
+{
+  "appId": "com.mfurkaneraslan.sendele",
+  "appName": "Sendele",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f4ecdb"
+  }
+}
