@@ -254,7 +254,8 @@ function tap(){
  initAudio();if(won||overlay)return;
  steps++;const c=tile(sw.x,sw.y);
  prints.push({x:sw.x,y:sw.y,a:ang+dir*Math.PI/2,t:0});if(prints.length>14)prints.shift();
- if(c==='g'){for(const k of cops)k.alert=9;caught=true;won=true;snd('whistle');shake=.3;hud();setTimeout(()=>show('caught'),900);return}
+ if(c==='g'){if(!cops.length){const top=sw.y>H/2?false:true,ex=Math.max(60,Math.min(W-60,sw.x));cops.push({x:ex,y:top?H-28:28,a:0,patrol:false,vx:0,alert:0,run:true})}
+  for(const k of cops)k.alert=9;caught=true;won=true;snd('whistle');shake=.3;hud();setTimeout(()=>show('caught'),cops.some(k=>k.run)?1500:900);return}
  snd('step');
  if(c==='w'){snd('splash');for(let k=0;k<10;k++){const a=Math.random()*6.3;parts.push({x:sw.x,y:sw.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,t:0,c:'#9ed8f5'})}}
  const p=piv;piv=sw;sw=p;ang=Math.atan2(sw.y-piv.y,sw.x-piv.x);dir=-dir;bonked=false;
@@ -283,7 +284,7 @@ function update(dt){
   if(ahead||hit){d.x=ox;d.vx=-d.vx;if(hit&&d.bark<=0){d.bark=.8;snd('woof')}}
   if(ball&&!ballIn&&hyp(d,ball)<14+BR){const a=Math.atan2(ball.y-d.y,ball.x-d.x);ball.vx+=Math.cos(a)*90;ball.vy+=Math.sin(a)*90;ball.x=d.x+Math.cos(a)*(15+BR);ball.y=d.y+Math.sin(a)*(15+BR)}
  }
- for(const c of cops){c.alert=Math.max(0,c.alert-dt);if(caught)continue;
+ for(const c of cops){c.alert=Math.max(0,c.alert-dt);if(c.run){const d=hyp(c,sw);c.a=Math.atan2(sw.y-c.y,sw.x-c.x);if(d>34){c.x+=Math.cos(c.a)*190*dt;c.y+=Math.sin(c.a)*190*dt}}if(caught)continue;
   if(c.patrol){const oy=c.y;c.y+=c.vx*dt;c.a=c.vx>0?Math.PI/2:-Math.PI/2;if(solid(c.x,c.y+Math.sign(c.vx)*18,5)||hyp(c,piv)<F+18||hyp(c,sw)<F+18){c.y=oy;c.vx=-c.vx}}
   else c.a+=.75*dt}
  for(const b of birds){b.t+=dt;if(b.st===1){b.x+=b.vx*dt;b.y+=b.vy*dt}}
