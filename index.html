@@ -53,6 +53,26 @@ canvas{display:block;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 0 
 .grid button span{font-size:13px;font-weight:400}
 .grid button.cur{outline:3px solid var(--red)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.home{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(8px,2.2vh,18px);padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));color:#2b2622;text-align:center;
+ background:linear-gradient(90deg,transparent 0 38px,rgba(232,87,74,.55) 38px 40px,transparent 40px),repeating-linear-gradient(180deg,#f5eddc 0 27px,#cdd3dc 27px 28px);background-color:#f5eddc;overflow:auto}
+.home>:first-child{margin-top:auto}.home>:last-child{margin-bottom:auto}
+.home.on{display:flex}
+.home h1{font:700 clamp(56px,17vw,88px)/1 Fredoka,system-ui,sans-serif;margin:0;transform:rotate(-4deg);letter-spacing:1px;color:#2b2622;text-shadow:4px 4px 0 #f2c94c}
+.home h1 b{color:#e8574a}
+.home .sub{margin:-2px 0 0;font-size:17px;color:#5a5048;transform:rotate(-2deg)}
+.home svg.hero{width:min(320px,78vw);height:auto;overflow:visible}
+.swing{transform-origin:90px 140px;animation:sw 1.5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-38deg)}to{transform:rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){.swing{animation:none}}
+.hbtns{display:flex;flex-direction:column;gap:12px;width:min(280px,100%)}
+.hbtns button{min-height:54px;font-size:20px;background:#fffdf7;color:#2b2622;border:2.5px solid #2b2622;border-radius:16px 20px 14px 18px;box-shadow:4px 4px 0 #2b2622}
+.hbtns button.go{background:#f2c94c;font-size:24px;min-height:62px}
+.hbtns button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2b2622}
+.hrow{display:flex;gap:12px}.hrow button{flex:1;font-size:17px}
+.htot{font-size:15px;color:#5a5048}
+.how{background:#fffdf7;border:2.5px solid #2b2622;border-radius:18px;box-shadow:4px 4px 0 #2b2622;padding:16px 18px;width:min(340px,100%);text-align:left;font-size:16px;display:none}
+.how.on{display:block}.how ul{margin:6px 0 0;padding-left:20px}.how li{margin:4px 0}
+
 </style>
 </head>
 <body>
@@ -60,7 +80,7 @@ canvas{display:block;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 0 
   <header>
     <div class="brand">Sende<b>le</b></div>
     <div class="lvl" id="lvl"></div>
-    <button class="icon" id="menuB" aria-label="Bölümler"><svg width="22" height="22" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></svg></button>
+    <button class="icon" id="menuB" aria-label="Ana menü"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6" /></svg></button>
     <button class="icon" id="rB" aria-label="Baştan başla (R)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button>
   </header>
   <div class="hud">
@@ -74,6 +94,47 @@ canvas{display:block;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 0 
     <div class="ov" id="ov"><div class="card" id="card"></div></div>
   </div>
   <p class="tip" id="tip"></p>
+</div>
+<div class="home" id="home">
+  <h1>Sende<b>le</b></h1>
+  <p class="sub">Necmi yürümeyi unuttu. Ona yardım et.</p>
+  <svg class="hero" viewBox="10 62 220 160" aria-hidden="true">
+    <defs><g id="shoe"><ellipse rx="16" ry="10" fill="#fbfaf5" stroke="#2b2622" stroke-width="3"/><ellipse cx="-9" rx="5.5" ry="7.5" fill="#e8574a" stroke="#2b2622" stroke-width="2"/><path d="M-2-4 0 4M3-4 5 4M8-4 9 3" stroke="#2b2622" stroke-width="1.6" stroke-linecap="round"/></g></defs>
+    <circle cx="90" cy="140" r="70" fill="none" stroke="#2b2622" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="5 9"/>
+    <ellipse cx="96" cy="148" rx="18" ry="9" fill="rgba(40,30,20,.18)"/>
+    <use href="#shoe" transform="translate(90 140) rotate(-90)"/>
+    <g class="swing">
+      <ellipse cx="132" cy="150" rx="40" ry="22" fill="rgba(40,30,20,.16)"/>
+      <path d="M112 140 90 140M138 140 160 136" stroke="#2b2622" stroke-width="15" stroke-linecap="round"/>
+      <path d="M112 140 90 140M138 140 160 136" stroke="#4a6fa5" stroke-width="10" stroke-linecap="round"/>
+      <use href="#shoe" transform="translate(160 134) rotate(-90) scale(1.08)"/>
+      <path d="M104 140 98 116M146 140 152 118" stroke="#2b2622" stroke-width="14" stroke-linecap="round"/>
+      <path d="M104 140 98 116M146 140 152 118" stroke="#e8574a" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="97" cy="113" r="6" fill="#f3cda8" stroke="#2b2622" stroke-width="2.2"/><circle cx="153" cy="115" r="6" fill="#f3cda8" stroke="#2b2622" stroke-width="2.2"/>
+      <ellipse cx="125" cy="140" rx="26" ry="17" fill="#e8574a" stroke="#2b2622" stroke-width="3"/>
+      <circle cx="110" cy="124" r="4.5" fill="#f0c49c" stroke="#2b2622" stroke-width="2"/><circle cx="140" cy="124" r="4.5" fill="#f0c49c" stroke="#2b2622" stroke-width="2"/>
+      <circle cx="125" cy="122" r="15" fill="#f6d3ae" stroke="#2b2622" stroke-width="3"/>
+      <path d="M110 120A15 15 0 0 1 140 120Q133 113 126 117Q118 112 110 120Z" fill="#4a2e1a" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="119.5" cy="123" r="3.3" fill="#fff" stroke="#2b2622" stroke-width="1.3"/><circle cx="130.5" cy="123" r="3.3" fill="#fff" stroke="#2b2622" stroke-width="1.3"/>
+      <circle cx="120" cy="124" r="1.6" fill="#2b2622"/><circle cx="131" cy="124" r="1.6" fill="#2b2622"/>
+      <path d="M116 117.5l6-1M128.5 116.5l6 1.5" stroke="#2b2622" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="125" cy="129" rx="3" ry="2.5" fill="#eab08a" stroke="#2b2622" stroke-width="1.4"/>
+      <path d="M118 133q3.5-3 7 0q3.5-3 7 0q-3.5 3-7 0q-3.5 3-7 0Z" fill="#3a2414"/>
+    </g>
+  </svg>
+  <div class="hbtns">
+    <button class="go" data-h="play" id="playB">Oyna</button>
+    <button data-h="levels">Bölümler</button>
+    <div class="hrow"><button data-h="how">Nasıl oynanır?</button><button data-h="sound" id="sndB">Ses: Açık</button></div>
+  </div>
+  <div class="how" id="how"><b>Nasıl oynanır?</b><ul>
+    <li>Necmi'nin bir ayağı yerde, öteki etrafında dönüyor.</li>
+    <li><b>Dokun</b>: dönen ayak yere basar, sıra öbür ayağa geçer.</li>
+    <li>Sarı durağa en az adımla ulaş. Hedef adımı tutturursan üç yıldız.</li>
+    <li>Çime basmak yasak. Polis her şeyi görür, bölüm baştan başlar.</li>
+    <li>Su birikintisinin üstünde ayağın kayar ve hızlanır.</li>
+    <li>Klavyede Boşluk adım atar, R baştan başlatır.</li></ul></div>
+  <p class="htot" id="htot"></p>
 </div>
 <script>
 {
@@ -141,8 +202,9 @@ function hud(){
 let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1300)}
 /* sound */
 let ac=null;
+let muted=false;try{muted=localStorage.getItem('sendele-mute')==='1'}catch(e){}
 function snd(k){
- if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ if(!ac||muted)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
  const P={step:['triangle',220,160,.08,.25],bonk:['square',140,70,.12,.12],kick:['triangle',330,520,.1,.25],boo:['sawtooth',180,110,.2,.1],splash:['sine',700,240,.18,.15],woof:['square',260,150,.14,.1],flap:['triangle',900,1400,.06,.08],goal:['triangle',523,1046,.35,.25],whistle:['square',2200,2600,.5,.12],win:['triangle',392,784,.5,.25]}[k];
  o.type=P[0];o.frequency.setValueAtTime(P[1],t);o.frequency.exponentialRampToValueAtTime(P[2],t+P[3]);
  g.gain.setValueAtTime(P[4],t);g.gain.exponentialRampToValueAtTime(.001,t+P[3]+.05);o.start(t);o.stop(t+P[3]+.06);
@@ -621,20 +683,33 @@ function show(kind,s){
   c.innerHTML='<h2>'+(s===3?'Kusursuz!':s===2?'Güzel yürüdün':'Vardın sonunda')+'</h2><div class="stars">'+[1,2,3].map(k=>'<span class="'+(k<=s?'star':'off')+'">★</span>').join('')+'</div><p>'+steps+' adım · hedef '+L.par+'</p><div class="row"><button data-a="retry">Tekrar</button>'+(last?'<button class="go" data-a="menu">Bölümler</button>':'<button class="go" data-a="next">Sonraki</button>')+'</div>'+(last?'<p class="keys">Tüm bölümler bitti. Hepsinden üç yıldız alabilir misin?</p>':'')}
  if(kind==='caught')c.innerHTML='<h2>Yakalandın!</h2><p>Polis amca her yeri görüyor: çime bastın, ceza yedin. Bölüm baştan başlıyor.</p><div class="row"><button class="go" data-a="retry">Tekrar dene</button><button data-a="menu">Bölümler</button></div>';
  if(kind==='menu')c.innerHTML='<h2>Bölümler</h2><div class="grid">'+LV.map((l,i)=>{const b=best['l'+i],st=b?(b<=l.par?3:b<=l.par+5?2:1):0;
-  return '<button data-a="lv" data-i="'+i+'"'+(i===li?' class="cur"':'')+'>'+(i+1)+'. '+l.n+'<span>'+(b?'★'.repeat(st)+' · '+b+' adım':'henüz yok')+'</span></button>'}).join('')+'</div><div class="row"><button data-a="close">Kapat</button></div>';
+  return '<button data-a="lv" data-i="'+i+'"'+(i===li?' class="cur"':'')+'>'+(i+1)+'. '+l.n+'<span>'+(b?'★'.repeat(st)+' · '+b+' adım':'henüz yok')+'</span></button>'}).join('')+'</div><div class="row"><button data-a="home">Ana menü</button><button data-a="close">Kapat</button></div>';
  $('ov').classList.add('on');
 }
 function hide(){overlay=false;$('ov').classList.remove('on')}
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;initAudio();const a=b.dataset.a;
  if(a==='play'||a==='close')hide();if(a==='retry'){load(li);hide()}if(a==='next'){load(li+1);hide()}
- if(a==='lv'){load(+b.dataset.i);hide()}if(a==='menu')show('menu')});
-$('menuB').addEventListener('click',()=>show('menu'));
+ if(a==='lv'){load(+b.dataset.i);hide()}if(a==='home')showHome();if(a==='menu')show('menu')});
+let homeOn=false;
+function showHome(){homeOn=true;overlay=true;$('ov').classList.remove('on');$('how').classList.remove('on');$('home').classList.add('on');
+ const tot=LV.reduce((a,l,i)=>{const b=best['l'+i];return a+(b?(b<=l.par?3:b<=l.par+5?2:1):0)},0),done=LV.filter((l,i)=>best['l'+i]).length;
+ $('htot').textContent=done?('★ '+tot+' / '+LV.length*3+' · '+done+' bölüm bitti'):LV.length+' bölüm seni bekliyor';
+ $('playB').textContent=done?(done>=LV.length?'Oyna':'Devam et ('+(Math.min(done,LV.length-1)+1)+'. bölüm)'):'Oyna';
+ $('sndB').textContent='Ses: '+(muted?'Kapalı':'Açık')}
+function hideHome(){homeOn=false;$('home').classList.remove('on')}
+function playNext(){const i=LV.findIndex((l,k)=>!best['l'+k]);hideHome();load(i<0?0:i);hide()}
+$('home').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;initAudio();const h=b.dataset.h;
+ if(h==='play')playNext();
+ if(h==='levels'){hideHome();show('menu')}
+ if(h==='how')$('how').classList.toggle('on');
+ if(h==='sound'){muted=!muted;try{localStorage.setItem('sendele-mute',muted?'1':'0')}catch(e){}b.textContent='Ses: '+(muted?'Kapalı':'Açık');snd('step')}});
+$('menuB').addEventListener('click',showHome);
 $('rB').addEventListener('click',()=>{load(li);if(overlay)hide()});
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('.ov'))return;e.preventDefault();tap()});
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)tap()}if(e.code==='KeyR'){load(li);if(overlay)hide()}});
+addEventListener('keydown',e=>{if(homeOn){if(e.code==='Space'||e.code==='Enter'){e.preventDefault();initAudio();playNext()}return}if(e.code==='Space'){e.preventDefault();if(!e.repeat)tap()}if(e.code==='KeyR'){load(li);if(overlay)hide()}});
 let last=performance.now();
 function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;if(!overlay||won)update(dt);draw();requestAnimationFrame(loop)}
-load(0);fit();show('intro');requestAnimationFrame(loop);
+load(0);fit();showHome();requestAnimationFrame(loop);
 window.__game={get state(){return{li,steps,won,piv,sw,ballIn,ball,cops,caught}},tap,load,update,solid,tile};
 }
 </script>
