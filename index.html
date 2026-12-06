@@ -113,6 +113,7 @@ canvas{display:block;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 0 
       <circle cx="97" cy="113" r="6" fill="#f3cda8" stroke="#2b2622" stroke-width="2.2"/><circle cx="153" cy="115" r="6" fill="#f3cda8" stroke="#2b2622" stroke-width="2.2"/>
       <ellipse cx="125" cy="140" rx="26" ry="17" fill="#e8574a" stroke="#2b2622" stroke-width="3"/>
       <circle cx="110" cy="124" r="4.5" fill="#f0c49c" stroke="#2b2622" stroke-width="2"/><circle cx="140" cy="124" r="4.5" fill="#f0c49c" stroke="#2b2622" stroke-width="2"/>
+      <g class="head" transform="rotate(180 125 122)">
       <circle cx="125" cy="122" r="15" fill="#f6d3ae" stroke="#2b2622" stroke-width="3"/>
       <path d="M110 120A15 15 0 0 1 140 120Q133 113 126 117Q118 112 110 120Z" fill="#4a2e1a" stroke="#2b2622" stroke-width="2.4" stroke-linejoin="round"/>
       <circle cx="119.5" cy="123" r="3.3" fill="#fff" stroke="#2b2622" stroke-width="1.3"/><circle cx="130.5" cy="123" r="3.3" fill="#fff" stroke="#2b2622" stroke-width="1.3"/>
@@ -120,6 +121,7 @@ canvas{display:block;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.22),0 0 
       <path d="M116 117.5l6-1M128.5 116.5l6 1.5" stroke="#2b2622" stroke-width="1.8" stroke-linecap="round"/>
       <ellipse cx="125" cy="129" rx="3" ry="2.5" fill="#eab08a" stroke="#2b2622" stroke-width="1.4"/>
       <path d="M118 133q3.5-3 7 0q3.5-3 7 0q-3.5 3-7 0q-3.5 3-7 0Z" fill="#3a2414"/>
+      </g>
     </g>
   </svg>
   <div class="hbtns">
@@ -462,15 +464,17 @@ function inkMan(){
  ctx.fillStyle='rgba(120,30,20,.25)';ctx.beginPath();ctx.ellipse(0,0,16.5,10.5,0,dir>0?Math.PI:0,dir>0?Math.PI*2:Math.PI);ctx.fill();
  ctx.beginPath();ctx.moveTo(-11,-5);ctx.lineTo(-8,-2);ctx.moveTo(11,-5);ctx.lineTo(8,-2);ctx.moveTo(-11,5);ctx.lineTo(-8,2);ctx.moveTo(11,5);ctx.lineTo(8,2);ink(1);
  ctx.restore();
- const hx=mx+fx*2,hy=my+fy*2-2;
+ const hx=mx+fx*2,hy=my+fy*2;
+ ctx.save();ctx.translate(hx,hy);ctx.rotate(fa-Math.PI/2);ctx.translate(-hx,-hy);
  for(const s of [-1,1]){ctx.fillStyle='#f0c49c';ctx.beginPath();ctx.arc(hx+s*9.4,hy+1,2.8,0,7);ctx.fill();ink(1.3)}
  ctx.fillStyle='#f6d3ae';ctx.beginPath();ctx.arc(hx,hy,9.5,0,7);ctx.fill();ink(2);
  ctx.fillStyle='#4a2e1a';ctx.beginPath();ctx.moveTo(hx-9.5,hy);ctx.arc(hx,hy,9.5,Math.PI,0);ctx.quadraticCurveTo(hx+5,hy-6,hx+1,hy-3.5);ctx.quadraticCurveTo(hx-4,hy-6.5,hx-9.5,hy);ctx.fill();ink(1.6);
  for(const s of [-1,1]){const ex=hx+s*3.4,ey=hy+.8;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,2.1,0,7);ctx.fill();ink(.8);
-  ctx.fillStyle=INK;ctx.beginPath();ctx.arc(ex+fx*.9,ey+fy*.9,1.05,0,7);ctx.fill();
+  ctx.fillStyle=INK;ctx.beginPath();ctx.arc(ex,ey+.9,1.05,0,7);ctx.fill();
   ctx.beginPath();ctx.moveTo(ex-1.8,ey-3.3+(s<0?0:.5));ctx.lineTo(ex+1.8,ey-3.3+(s<0?.5:0));ink(1.1)}
  ctx.fillStyle='#eab08a';ctx.beginPath();ctx.ellipse(hx,hy+4,1.9,1.6,0,0,7);ctx.fill();ink(.9);
  ctx.fillStyle='#3a2414';ctx.beginPath();ctx.ellipse(hx-2.5,hy+6.3,2.9,1.3,.25,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(hx+2.5,hy+6.3,2.9,1.3,-.25,0,7);ctx.fill();
+ ctx.restore();
  if(bonkT>0){for(let k=0;k<3;k++){const t=time*6+k*2.1;ctx.fillStyle='#f2c94c';ctx.font='700 13px Fredoka,sans-serif';ctx.fillText('★',hx+Math.cos(t)*14-4,hy-15+Math.sin(t)*4);ctx.strokeStyle=INK;ctx.lineWidth=.6;ctx.strokeText('★',hx+Math.cos(t)*14-4,hy-15+Math.sin(t)*4)}}
 }
 function inkDog(d){const s=Math.sign(d.vx)||1,t=time*13;
