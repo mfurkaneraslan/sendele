@@ -87,7 +87,7 @@ const LV=[
  '#########','#...G...#','#.......#','#.gg.gg.#','#.gg.gg.#','#.......#','#gg...gg#','#gg...gg#','#.......#','#.ggggg.#','#.......#','#.......#','#...S...#','#########']},
  {n:'Polis amca',par:11,tip:'Polis amca her şeyi görüyor. Çimlerin arasından taşlara basarak geç.',m:[
  '#########','#...G...#','#.......#','#gg.g.gg#','#g..g..g#','#.......#','#...P...#','#.......#','#.......#','#gg...gg#','#gg...gg#','#.......#','#...S...#','#########']},
- {n:'Su birikintisi',par:11,tip:'Su birikintisine basınca kayarsın: sonraki ayak çok hızlı döner.',m:[
+ {n:'Su birikintisi',par:11,tip:'Dönen ayağın su birikintisinin üstünden geçerken kayar ve hızlanır.',m:[
  '#########','#G......#','#..w....#','#.www...#','#..w..w.#','#.....ww#','#.ww....#','#.w...w.#','#....www#','#.w.....#','#www..w.#','#.......#','#.....S.#','#########']},
  {n:'Güvercinler',par:10,tip:'Güvercinler yolu kapatır. Yanlarına basınca uçup giderler.',m:[
  '#########','#...G...#','#.......#','#.......#','###ppp###','#.......#','#.p...p.#','#.......#','###p.p###','#.......#','#.......#','#.......#','#...S...#','#########']},
@@ -161,7 +161,7 @@ function tap(){
  prints.push({x:sw.x,y:sw.y,a:ang+dir*Math.PI/2,t:0});if(prints.length>14)prints.shift();
  if(c==='g'){for(const k of cops)k.alert=9;caught=true;won=true;snd('whistle');shake=.3;hud();setTimeout(()=>show('caught'),900);return}
  snd('step');
- if(c==='w'){mult=2.1;toast('Kaygan!');snd('splash');for(let k=0;k<10;k++){const a=Math.random()*6.3;parts.push({x:sw.x,y:sw.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,t:0,c:'#9ed8f5'})}}else mult=1;
+ if(c==='w'){snd('splash');for(let k=0;k<10;k++){const a=Math.random()*6.3;parts.push({x:sw.x,y:sw.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,t:0,c:'#9ed8f5'})}}
  const p=piv;piv=sw;sw=p;ang=Math.atan2(sw.y-piv.y,sw.x-piv.x);dir=-dir;bonked=false;
  for(const b of birds)if(b.st===0&&hyp(b,piv)<92){const a=Math.atan2(b.y-piv.y,b.x-piv.x);b.st=1;b.t=0;b.vx=Math.cos(a)*170;b.vy=Math.sin(a)*170-60;snd('flap')}
  if(tile(piv.x,piv.y)==='G'){if(!needBall||ballIn)win();else toast('Önce topu kaleye sok!')}
@@ -176,6 +176,7 @@ function win(){
 function update(dt){
  time+=dt;bonkT=Math.max(0,bonkT-dt);shake=Math.max(0,shake-dt);kickT=Math.max(0,kickT-dt);
  if(!won){
+  mult=tile(sw.x,sw.y)==='w'?2.1:1;
   const na=ang+dir*SPD*mult*dt,nx=piv.x+Math.cos(na)*R,ny=piv.y+Math.sin(na)*R;
   if(blocked(nx,ny)){dir=-dir;fv={x:0,y:0};if(!bonked){snd('bonk');bonkT=.5;shake=.12}bonked=true}
   else{fv={x:(nx-sw.x)/dt,y:(ny-sw.y)/dt};ang=na;sw.x=nx;sw.y=ny;bonked=false}
@@ -199,6 +200,10 @@ function update(dt){
   d=hyp(ball,piv);
   if(d<F+BR){const n={x:(ball.x-piv.x)/(d||1),y:(ball.y-piv.y)/(d||1)},dot=ball.vx*n.x+ball.vy*n.y;
    ball.x=piv.x+n.x*(F+BR+.5);ball.y=piv.y+n.y*(F+BR+.5);if(dot<0){ball.vx-=1.6*dot*n.x;ball.vy-=1.6*dot*n.y}}
+  {const vx=sw.x-piv.x,vy=sw.y-piv.y,L2=vx*vx+vy*vy;let t=((ball.x-piv.x)*vx+(ball.y-piv.y)*vy)/L2;t=Math.max(0,Math.min(1,t));
+   const qx=piv.x+vx*t,qy=piv.y+vy*t,rad=6+10*(1-Math.abs(2*t-1)),dd=Math.hypot(ball.x-qx,ball.y-qy);
+   if(dd<BR+rad){const nx=(ball.x-qx)/(dd||1),ny=(ball.y-qy)/(dd||1),px=fv.x*t,py=fv.y*t,rel=(ball.vx-px)*nx+(ball.vy-py)*ny;
+    ball.x=qx+nx*(BR+rad+.5);ball.y=qy+ny*(BR+rad+.5);if(rel<0){ball.vx-=1.5*rel*nx;ball.vy-=1.5*rel*ny;if(kickT<=0&&-rel>60){snd('kick');kickT=.2}}}}
   const k=tile(ball.x,ball.y)==='g'?3.2:1.05,f=Math.exp(-k*dt);ball.vx*=f;ball.vy*=f;
   const nx=ball.x+ball.vx*dt;if(solid(nx,ball.y,BR))ball.vx*=-.7;else ball.x=nx;
   const ny=ball.y+ball.vy*dt;if(solid(ball.x,ny,BR))ball.vy*=-.7;else ball.y=ny;
