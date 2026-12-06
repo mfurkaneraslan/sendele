@@ -14,6 +14,6 @@ Tüm görseller kodla çizilmiş özgün çizimlerdir.
 Oyun Capacitor ile iOS uygulamasına sarılı (`ios/`, paket kimliği `com.mfurkaneraslan.sendele`). Mac gerekmez: build, GitHub Actions'ın macOS makinesinde yapılır.
 
 - Çalıştırma: GitHub > Actions > **iOS TestFlight** > Run workflow.
-- Gereken repo secret'ları (Settings > Secrets and variables > Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (.p8 dosyasının tüm metni), `APPLE_TEAM_ID`. Anahtarın rolü **Admin** olmalı (bulut imzalama için).
+- Gereken repo secret'ları (Settings > Secrets and variables > Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (.p8 dosyasının tüm metni). `APPLE_TEAM_ID` isteğe bağlı (varsayılan T4XQPYW3H9). Anahtarın rolü **Admin** olmalı (bulut imzalama için).
 - Secret'lar yoksa iş yine derler ama yüklemez.
 - Oyunu değiştirince yalnızca kökteki `index.html` güncellenir; iOS kopyası build sırasında üretilir.
