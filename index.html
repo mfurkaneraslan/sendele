@@ -83,17 +83,17 @@ const LV=[
  '#########','#...G...#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#...S...#','#########']},
  {n:'Köşeyi dön',par:12,tip:'Ayağın duvara çarparsa ters yöne döner. Bunu lehine kullan.',m:[
  '#########','#G......#','#.......#','#.......#','#....####','#....####','#.......#','#.......#','####....#','####....#','#.......#','#.......#','#S......#','#########']},
- {n:'Park',par:11,tip:'Çime basan ayak +2 adım cezası yer. Taşlı yoldan git.',m:[
+ {n:'Park',par:11,tip:'Çime basmak yasak! Polis görür, bölüm baştan başlar. Kırmızı halka çıkınca basma.',m:[
  '#########','#...G...#','#.......#','#.gg.gg.#','#.gg.gg.#','#.......#','#gg...gg#','#gg...gg#','#.......#','#.ggggg.#','#.......#','#.......#','#...S...#','#########']},
- {n:'Polis amca',par:14,tip:'Polisin baktığı yerde çime basarsan yakalanırsın. Arkasını dönmesini bekle.',m:[
- '#########','#...G...#','#.......#','#ggggggg#','#ggggggg#','#.......#','#...P...#','#.......#','#.......#','#gg...gg#','#gg...gg#','#.......#','#...S...#','#########']},
+ {n:'Polis amca',par:11,tip:'Polis amca her şeyi görüyor. Çimlerin arasından taşlara basarak geç.',m:[
+ '#########','#...G...#','#.......#','#gg.g.gg#','#g..g..g#','#.......#','#...P...#','#.......#','#.......#','#gg...gg#','#gg...gg#','#.......#','#...S...#','#########']},
  {n:'Su birikintisi',par:11,tip:'Su birikintisine basınca kayarsın: sonraki ayak çok hızlı döner.',m:[
  '#########','#G......#','#..w....#','#.www...#','#..w..w.#','#.....ww#','#.ww....#','#.w...w.#','#....www#','#.w.....#','#www..w.#','#.......#','#.....S.#','#########']},
  {n:'Güvercinler',par:10,tip:'Güvercinler yolu kapatır. Yanlarına basınca uçup giderler.',m:[
  '#########','#...G...#','#.......#','#.......#','###ppp###','#.......#','#.p...p.#','#.......#','###p.p###','#.......#','#.......#','#.......#','#...S...#','#########']},
  {n:'Hav!',par:10,tip:'Köpekler devriye geziyor. Ayağını önlerine koyarsan geri dönerler.',m:[
  '#########','#...G...#','#.......#','#D......#','#.......#','#gg...gg#','#.......#','#......D#','#.......#','#gg...gg#','#.......#','#D......#','#...S...#','#########']},
- {n:'Devriye',par:11,tip:'Polis bir aşağı bir yukarı yürüyor. Kestirmeden çimden geçmek için doğru anı kolla.',m:[
+ {n:'Devriye',par:11,tip:'Polis bir aşağı bir yukarı yürüyor. Önüne çıkma, çime de basma.',m:[
  '#########','#G..gggg#','#...gggg#','#...gggg#','#.......#','#Q......#','#.......#','#ggggg..#','#ggggg..#','#.......#','#..D....#','#.......#','#.....S.#','#########']},
  {n:'Gol!',par:14,tip:'Dönen ayağınla topa vur. Top kaleye girince durak açılır.',m:[
  '#########','#gg.O.gg#','#g.....g#','#.......#','#.......#','#.......#','#...B...#','#.......#','#.......#','#.......#','#.......#','#.......#','#G..S...#','#########']},
@@ -159,9 +159,8 @@ function tap(){
  initAudio();if(won||overlay)return;
  steps++;const c=tile(sw.x,sw.y);
  prints.push({x:sw.x,y:sw.y,a:ang+dir*Math.PI/2,t:0});if(prints.length>14)prints.shift();
- const cop=c==='g'&&cops.find(k=>sees(k,sw.x,sw.y));
- if(cop){cop.alert=9;caught=true;won=true;snd('whistle');shake=.3;hud();setTimeout(()=>show('caught'),900);return}
- if(c==='g'){steps+=2;toast('Çimlere basma! +2');snd('boo')}else snd('step');
+ if(c==='g'){for(const k of cops)k.alert=9;caught=true;won=true;snd('whistle');shake=.3;hud();setTimeout(()=>show('caught'),900);return}
+ snd('step');
  if(c==='w'){mult=2.1;toast('Kaygan!');snd('splash');for(let k=0;k<10;k++){const a=Math.random()*6.3;parts.push({x:sw.x,y:sw.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,t:0,c:'#9ed8f5'})}}else mult=1;
  const p=piv;piv=sw;sw=p;ang=Math.atan2(sw.y-piv.y,sw.x-piv.x);dir=-dir;bonked=false;
  for(const b of birds)if(b.st===0&&hyp(b,piv)<92){const a=Math.atan2(b.y-piv.y,b.x-piv.x);b.st=1;b.t=0;b.vx=Math.cos(a)*170;b.vy=Math.sin(a)*170-60;snd('flap')}
@@ -477,8 +476,7 @@ function paperDraw(){
  for(const p of prints){const al=Math.max(0,.45-p.t/16);if(al<=0)continue;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=al;ctx.setLineDash([2,2]);ctx.beginPath();ctx.ellipse(0,0,8.5,4.6,0,0,7);ink(1.1);ctx.setLineDash([]);ctx.restore()}
  if(ballIn&&target){ctx.fillStyle='rgba(242,201,76,'+(.35+.2*Math.sin(time*5))+')';ctx.beginPath();ctx.arc(target.x,target.y,19,0,7);ctx.fill()}
  if(ball)inkBall();
- for(const c of cops)inkCone(c);
- if(cops.length&&!won&&tile(sw.x,sw.y)==='g'&&cops.some(k=>sees(k,sw.x,sw.y))){ctx.strokeStyle='#c8423a';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(sw.x,sw.y,14,0,7);ctx.stroke()}
+ if(!won&&tile(sw.x,sw.y)==='g'){ctx.strokeStyle='#c8423a';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(sw.x,sw.y,14,0,7);ctx.stroke()}
  for(const d of dogs)inkDog(d);
  for(const c of cops)inkCop(c);
  for(const b of birds)inkBird(b);
@@ -616,7 +614,7 @@ function show(kind,s){
  if(kind==='intro')c.innerHTML='<h2>Sende<b style="color:#ff5a36">le</b></h2><p>Necmi yürümeyi unuttu. Bir ayağı yerde, öteki etrafında dönüyor.</p><p><b>Dokun:</b> dönen ayak yere basar, sıra öbürüne geçer. Durağa en az adımla ulaş.</p><p class="keys">Klavyede Boşluk adım atar, R baştan başlatır.</p><div class="row"><button class="go" data-a="play">Yürü!</button><button data-a="menu">Bölümler</button></div>';
  if(kind==='win'){const last=li===LV.length-1;
   c.innerHTML='<h2>'+(s===3?'Kusursuz!':s===2?'Güzel yürüdün':'Vardın sonunda')+'</h2><div class="stars">'+[1,2,3].map(k=>'<span class="'+(k<=s?'star':'off')+'">★</span>').join('')+'</div><p>'+steps+' adım · hedef '+L.par+'</p><div class="row"><button data-a="retry">Tekrar</button>'+(last?'<button class="go" data-a="menu">Bölümler</button>':'<button class="go" data-a="next">Sonraki</button>')+'</div>'+(last?'<p class="keys">Tüm bölümler bitti. Hepsinden üç yıldız alabilir misin?</p>':'')}
- if(kind==='caught')c.innerHTML='<h2>Yakalandın!</h2><p>Polis amca çime bastığını gördü. Bölüm baştan başlıyor.</p><div class="row"><button class="go" data-a="retry">Tekrar dene</button><button data-a="menu">Bölümler</button></div>';
+ if(kind==='caught')c.innerHTML='<h2>Yakalandın!</h2><p>Polis amca her yeri görüyor: çime bastın, ceza yedin. Bölüm baştan başlıyor.</p><div class="row"><button class="go" data-a="retry">Tekrar dene</button><button data-a="menu">Bölümler</button></div>';
  if(kind==='menu')c.innerHTML='<h2>Bölümler</h2><div class="grid">'+LV.map((l,i)=>{const b=best['l'+i],st=b?(b<=l.par?3:b<=l.par+5?2:1):0;
   return '<button data-a="lv" data-i="'+i+'"'+(i===li?' class="cur"':'')+'>'+(i+1)+'. '+l.n+'<span>'+(b?'★'.repeat(st)+' · '+b+' adım':'henüz yok')+'</span></button>'}).join('')+'</div><div class="row"><button data-a="close">Kapat</button></div>';
  $('ov').classList.add('on');
