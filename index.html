@@ -269,6 +269,10 @@ function win(){
  for(let k2=0;k2<26;k2++){const a=Math.random()*6.3,v=60+Math.random()*140;parts.push({x:piv.x,y:piv.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,c:['#ffd23f','#ff5a36','#5fd0c8','#fff'][k2%4]})}
  setTimeout(()=>show('win',s),700);
 }
+function touchesGoal(){
+ for(const g of lockG)for(let k=0;k<=10;k++){const t=k/10,px=piv.x+(sw.x-piv.x)*t,py=piv.y+(sw.y-piv.y)*t,r=Math.max(F,6+10*(1-Math.abs(2*t-1)));
+  const nx=Math.max(g.x-T/2,Math.min(px,g.x+T/2)),ny=Math.max(g.y-T/2,Math.min(py,g.y+T/2));if(Math.hypot(px-nx,py-ny)<r)return true}
+ return false}
 function update(dt){
  time+=dt;bonkT=Math.max(0,bonkT-dt);shake=Math.max(0,shake-dt);kickT=Math.max(0,kickT-dt);
  if(!won){
@@ -276,6 +280,7 @@ function update(dt){
   const na=ang+dir*SPD*mult*dt,nx=piv.x+Math.cos(na)*R,ny=piv.y+Math.sin(na)*R;
   if(blocked(nx,ny)){dir=-dir;fv={x:0,y:0};if(!bonked){snd('bonk');bonkT=.5;shake=.12}bonked=true}
   else{fv={x:(nx-sw.x)/dt,y:(ny-sw.y)/dt};ang=na;sw.x=nx;sw.y=ny;bonked=false}
+  if((!needBall||ballIn)&&touchesGoal())win();
  }
  for(const d of dogs){
   const ox=d.x;d.x+=d.vx*dt;d.bark=Math.max(0,d.bark-dt);
